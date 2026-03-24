@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | SafeCloud</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background: linear-gradient(180deg, #E0F2FE 0%, #FFFFFF 100%); min-height: 100vh; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <nav class="flex justify-between items-center p-6 max-w-6xl mx-auto">
+        <div class="text-2xl font-bold text-blue-600">SafeCloud 🔒</div>
+        <div class="flex items-center gap-4">
+            <span class="font-bold text-gray-700">مرحباً، {{ username }}</span>
+            <a href="/logout" class="bg-red-500 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-red-600 transition">خروج</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-10">
+        <div class="glass-card rounded-[2rem] p-10 shadow-2xl mb-16 border-2 border-white">
+            <h3 class="text-2xl font-bold mb-6">تحميل ملف جديد لـ {{ username }}</h3>
+            <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-6">
+                <input type="file" name="file" class="w-full p-4 border-2 border-dashed border-blue-200 rounded-2xl" required>
+                <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition">رفع الملف</button>
+            </form>
+        </div>
+
+        <div class="space-y-6">
+            <h3 class="text-2xl font-bold px-2">ملفاتك الخاصة</h3>
+            <div class="grid gap-4">
+                {% for file in files %}
+                <div class="bg-white/80 rounded-2xl p-5 shadow-sm border flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-blue-600 p-3 rounded-xl text-white">📄</div>
+                        <span class="font-bold">{{ file.filename }}</span>
+                    </div>
+                    <a href="/download/{{ file.id }}" class="bg-green-500 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-green-600">تحميل</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>
